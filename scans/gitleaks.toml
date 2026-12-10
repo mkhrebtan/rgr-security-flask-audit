@@ -1,0 +1,10 @@
+title = "rgr24 gitleaks config"
+[extend]
+useDefault = true
+
+[[rules]]
+id = "flask-hardcoded-secret"
+description = "Hardcoded Flask/JWT secret or password literal"
+regex = '''(?i)(secret_key\w*|secret_key_hmac\w*|password)['"]?\]?\s*=\s*['"]([^'"\s]{5,}[^'"]*)['"]'''
+secretGroup = 2
+keywords = ["secret", "password"]

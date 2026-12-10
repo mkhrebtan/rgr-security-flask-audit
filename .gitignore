@@ -1,0 +1,6 @@
+upstream-src/
+.DS_Store
+__pycache__/
+*.pyc
+report/
+*.pdf

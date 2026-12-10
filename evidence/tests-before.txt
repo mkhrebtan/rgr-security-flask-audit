@@ -1,0 +1,32 @@
+ Container rgr-tests-run-2d30591c958f Creating 
+ Container rgr-tests-run-2d30591c958f Created 
+F.F.F.FFFFFFFF                                                           [100%]
+=================================== FAILURES ===================================
+/src/tests/test_regression.py:42: AssertionError: server accepted a python/* tag (HTTP 200); yaml.load builds arbitrary objects
+/src/tests/test_regression.py:61: AssertionError: token is signed with the key published in source: b'secret'
+/src/tests/test_regression.py:68: AssertionError: tampered token accepted (HTTP 200)
+/src/tests/test_regression.py:82: AssertionError: SQL error path reached (HTTP 404)
+/src/tests/test_regression.py:93: AssertionError: full PAN returned: 6011759770900640
+/src/tests/test_static.py:17: AssertionError: MD5 is used for password hashing
+/src/tests/test_static.py:21: assert ('generate_password_hash' in "from flask import session, Flask, jsonify, request, Response, render_template, render_template_string, url_for\nfrom ...rver.listen(app_port)\n    IOLoop.instance().start()\n    # app.run(debug = True, host = '0.0.0.0', port = app_port)\n")
+/src/tests/test_static.py:25: AssertionError: login looks up the user by plaintext password
+/src/tests/test_static.py:32: AssertionError: hardcoded secret literal in source: 'secret'
+/src/tests/test_static.py:32: AssertionError: hardcoded secret literal in source: am0r3C0mpl3xK3y
+/src/tests/test_static.py:32: AssertionError: hardcoded secret literal in source: F12Zr47j
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_regression.py::test_yaml_still_parses_plain_data
+PASSED tests/test_regression.py::test_jwt_not_signed_with_key_from_source[am0r3C0mpl3xK3y]
+PASSED tests/test_regression.py::test_get_customer_accepts_valid_token
+FAILED tests/test_regression.py::test_yaml_rejects_language_specific_tags - A...
+FAILED tests/test_regression.py::test_jwt_not_signed_with_key_from_source[secret]
+FAILED tests/test_regression.py::test_get_customer_rejects_tampered_signature
+FAILED tests/test_regression.py::test_search_quote_does_not_break_sql - Asser...
+FAILED tests/test_regression.py::test_customer_card_number_is_masked - Assert...
+FAILED tests/test_static.py::test_no_md5_for_passwords - AssertionError: MD5 ...
+FAILED tests/test_static.py::test_passwords_hashed_with_kdf - assert ('genera...
+FAILED tests/test_static.py::test_login_does_not_compare_plaintext_password
+FAILED tests/test_static.py::test_no_hardcoded_secret_literals['secret'] - As...
+FAILED tests/test_static.py::test_no_hardcoded_secret_literals[am0r3C0mpl3xK3y]
+FAILED tests/test_static.py::test_no_hardcoded_secret_literals[F12Zr47j] - As...
+11 failed, 3 passed in 0.05s

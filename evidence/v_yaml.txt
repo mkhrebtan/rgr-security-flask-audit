@@ -1,0 +1,4 @@
+=== server response: benign !!python/tuple tag ===
+[1, 2, 3]
+name = "file" />
+(a plain list [1,2,3] without the tag yields a list; the !!python/tuple tag forces yaml.load to call tuple() -> arbitrary type construction. safe_load rejects python/* tags entirely.)

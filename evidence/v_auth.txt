@@ -1,0 +1,5 @@
+=== V-AUTH: offline JWT inspection ===
+issued token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpX...
+header : {"alg":"HS256","typ":"JWT"}
+payload: {"iss":"we45","iat":1796844997,"user":"admin","exp":1796859397,"nbf":1796844997}
+sig matches key 'secret'? -> True (CWE-798: hardcoded signing key recovered from source)

@@ -1,0 +1,32 @@
+# Isolated audit environment: no service has a route to the outside world.
+# "internal: true" -> the network has no gateway; no ports are published to the host.
+services:
+  target: # vulnerable baseline (we45/Vulnerable-Flask-App @ b6a4f97)
+    build: ./target
+    container_name: rgr24-target
+    networks: [isolated]
+    environment:
+      APP_PORT: "5050"
+  target-fixed: # remediated build
+    build: ./target-fixed
+    container_name: rgr24-target-fixed
+    networks: [isolated]
+    environment:
+      APP_PORT: "5050"
+      # Secrets are supplied via external .env at deploy time; if unset,
+      # app.py generates a cryptographically random per-process key via os.urandom(32).
+      JWT_SIGNING_KEY: "${JWT_SIGNING_KEY:-}"
+      FLASK_SECRET_KEY: "${FLASK_SECRET_KEY:-}"
+  tester:
+    image: curlimages/curl:8.11.1
+    container_name: rgr24-tester
+    networks: [isolated]
+    entrypoint: ["sleep", "infinity"]
+  tests: # regression test runner (deps baked in at build time)
+    build: ./tests
+    profiles: ["test"]
+    networks: [isolated]
+    volumes: ["./:/src:ro"]
+networks:
+  isolated:
+    internal: true

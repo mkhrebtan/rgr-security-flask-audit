@@ -1,0 +1,4 @@
+phase     bandit  semgrep  vuln-pkgs   CVEs  gitleaks
+before         9        5         14     89         4
+after          1        0          0      0         0
+  remaining: B104 Possible binding to all interfaces.

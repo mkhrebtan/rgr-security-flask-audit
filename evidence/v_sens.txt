@@ -1,0 +1,10 @@
+=== V-SENS: credit-card numbers returned in plaintext (CWE-359) ===
+{
+  "cc_num": "6011759770900640", 
+  "email": "michael55@hotmail.com", 
+  "firstname": "Nathan", 
+  "id": 1, 
+  "lastname": "Young", 
+  "username": "millerjessica"
+}
+

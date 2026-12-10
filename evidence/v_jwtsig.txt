@@ -1,0 +1,9 @@
+=== V-JWTSIG: /get/<id> accepts a token with an INVALID signature (CWE-347) ===
+valid-token last char : M
+tampered sig response :
+HTTP 200
+returned record for id=1, cc_num=6011759770900640 (signature was NOT checked)
+--- contrast: /search uses verify_jwt (real check); same bad token: ---
+{
+  "Error": "Invalid Token"
+}

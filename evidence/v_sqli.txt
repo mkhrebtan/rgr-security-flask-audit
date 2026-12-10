@@ -1,0 +1,2 @@
+=== V-SQLI: malformed input reaches SQL engine (CWE-89) ===
+<h3>(sqlite3.OperationalError) unrecognized token: "'x'';" [SQL: u"SELECT first_name, last_name, username FROM customer WHERE username = 'x'';"]</h3>

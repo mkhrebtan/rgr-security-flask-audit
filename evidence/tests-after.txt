@@ -1,0 +1,20 @@
+ Container rgr-tests-run-7e75a8fd3304 Creating 
+ Container rgr-tests-run-7e75a8fd3304 Created 
+..............                                                           [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_regression.py::test_yaml_rejects_language_specific_tags
+PASSED tests/test_regression.py::test_yaml_still_parses_plain_data
+PASSED tests/test_regression.py::test_jwt_not_signed_with_key_from_source[secret]
+PASSED tests/test_regression.py::test_jwt_not_signed_with_key_from_source[am0r3C0mpl3xK3y]
+PASSED tests/test_regression.py::test_get_customer_rejects_tampered_signature
+PASSED tests/test_regression.py::test_get_customer_accepts_valid_token
+PASSED tests/test_regression.py::test_search_quote_does_not_break_sql
+PASSED tests/test_regression.py::test_customer_card_number_is_masked
+PASSED tests/test_static.py::test_no_md5_for_passwords
+PASSED tests/test_static.py::test_passwords_hashed_with_kdf
+PASSED tests/test_static.py::test_login_does_not_compare_plaintext_password
+PASSED tests/test_static.py::test_no_hardcoded_secret_literals['secret']
+PASSED tests/test_static.py::test_no_hardcoded_secret_literals[am0r3C0mpl3xK3y]
+PASSED tests/test_static.py::test_no_hardcoded_secret_literals[F12Zr47j]
+14 passed in 0.11s
